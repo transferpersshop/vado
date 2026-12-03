@@ -302,6 +302,61 @@
     .week-reserve { padding: 12px 0 8px; border-top: 1px solid rgba(58,42,20,.14); font-family: var(--futura); font-weight: 500; font-size: .9375rem; line-height: 1.5; }
     .week-reserve a { white-space: nowrap; border-bottom: 1.5px solid var(--orange); padding-bottom: 1px; transition: color .2s var(--ease, ease); }
     .week-reserve a:hover { color: var(--orange-ink); }
+
+    /* Pubquiz pop-up: verschijnt kort na laden, één keer per bezoeker (tot de sluitdatum) */
+    .promo {
+      position: fixed; inset: 0; margin: auto; height: fit-content; padding: 0; border: 0; background: transparent; color: var(--paper);
+      width: min(30rem, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); overflow: visible;
+    }
+    .promo::backdrop { background: rgba(30,16,12,0); transition: background-color .5s var(--ease); }
+    .promo.is-in::backdrop { background: rgba(30,16,12,.6); }
+    .promo-card {
+      position: relative; overflow-x: hidden; overflow-y: auto; max-height: calc(100dvh - 32px); overscroll-behavior: contain;
+      scrollbar-width: none;
+      background: var(--roast-2); border: 1.5px solid rgba(243,237,216,.16); border-radius: 12px; box-shadow: 0 30px 70px rgba(0,0,0,.45);
+      padding: 28px 32px 26px; opacity: 0; transform: translateY(14px) scale(.98);
+      transition: opacity .45s var(--ease), transform .55s var(--ease);
+    }
+    .promo.is-in .promo-card { opacity: 1; transform: none; }
+    .promo-card::-webkit-scrollbar { display: none; }
+    .promo-card > svg.mark { position: absolute; right: -36px; top: -14px; width: 220px; height: auto; color: var(--azul); opacity: .07; pointer-events: none; }
+    .promo .eyebrow { padding-right: 44px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .34em; color: var(--orange); }
+    .promo h2 { font-weight: 800; text-transform: uppercase; line-height: .95; letter-spacing: -.01em; font-size: clamp(1.9rem, 6vw, 2.5rem); margin-top: 10px; text-wrap: balance; }
+    .promo .when { font-family: var(--futura); font-weight: 500; font-size: 1rem; color: var(--orange); margin-top: 12px; font-variant-numeric: tabular-nums; }
+    .promo .lead { font-weight: 500; font-size: 1rem; line-height: 1.55; opacity: .9; margin-top: 12px; }
+    .promo-list { list-style: none; margin-top: 16px; border-top: 1px solid rgba(243,237,216,.14); }
+    .promo-list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(243,237,216,.1); font-weight: 500; font-size: .95rem; line-height: 1.4; }
+    .promo-list li span:last-child { opacity: .7; text-align: right; }
+    .promo-price { display: flex; align-items: baseline; gap: 10px; margin-top: 16px; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; }
+    .promo-price small { font-weight: 500; font-size: .9rem; text-transform: none; opacity: .7; }
+    .promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+    .promo-actions .btn { margin: 0; }
+    .promo-later { border: 0; background: none; color: var(--paper); font: inherit; font-weight: 500; font-size: .95rem; opacity: .75; cursor: pointer; border-bottom: 1px solid rgba(243,237,216,.35); padding: 0 0 1px; }
+    .promo-later:hover { opacity: 1; }
+    .promo-close {
+      position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+      border: 1.5px solid rgba(243,237,216,.28); background: transparent; color: var(--paper); transition: background-color .2s var(--ease), border-color .2s var(--ease);
+    }
+    .promo-close:hover { background: rgba(243,237,216,.08); border-color: rgba(243,237,216,.5); }
+    .promo-close svg { width: 16px; height: 16px; }
+    .promo button:focus-visible, .promo a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+    .promo-week li { grid-template-columns: 6.2rem minmax(0, 1fr); gap: 14px; padding: 11px 0; }
+    .promo-week .dag { font-family: var(--futura); font-weight: 500; font-size: .875rem; line-height: 1.45; color: var(--orange); opacity: 1 !important; text-align: left !important; }
+    .promo-week .dag time { display: block; color: var(--paper); opacity: .65; }
+    .promo-week .gerecht { opacity: 1; color: rgba(243,237,216,.72); text-align: left !important; font-size: .9rem; line-height: 1.4; }
+    .promo-week .gerecht b { display: block; font-family: var(--futura); font-weight: 500; font-size: 1.06rem; color: var(--paper); opacity: 1; margin-bottom: 2px; }
+    .promo-week li span:last-child { opacity: 1; }
+    .promo-check li { display: block; position: relative; padding-left: 22px; }
+    .promo-check li::before { content: ""; position: absolute; left: 2px; top: 1em; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--orange); }
+    .promo-note { margin-top: 14px; font-weight: 500; font-size: .9rem; line-height: 1.5; opacity: .85; }
+    .promo-note a { white-space: nowrap; border-bottom: 1.5px solid var(--orange); padding-bottom: 1px; }
+    .promo-note a:hover { color: var(--orange); }
+    .promo:focus, .promo:focus-visible, .promo-card:focus { outline: none; }
+    html:has(.promo[open]) { overflow: hidden; }
+    .promo-img { display: block; width: calc(100% + 64px); max-width: none; height: clamp(110px, 24vh, 210px); margin: -28px -32px 20px; object-fit: cover; object-position: 50% 52%; }
+    .promo .promo-close { z-index: 1; background: var(--roast-2); }
+    @media (max-width: 480px) { .promo-card { padding: 24px 20px 20px; } .promo-img { width: calc(100% + 40px); height: 130px; margin: -24px -20px 18px; } }
+    @media (prefers-reduced-motion: reduce) { .promo-card, .promo::backdrop { transition: none; } }
   </style>
   <script type="application/ld+json">
   {
@@ -370,14 +425,22 @@
       </div>
       <ul class="slides" tabindex="0" aria-label="Instagram-posts, veeg of scroll opzij">
           <li class="slide" aria-roledescription="slide" aria-label="1 van 4">
+            <a href="https://www.instagram.com/vadolochem/p/DgZoDn3xsq9/" target="_blank" rel="noopener">
+              <span class="shot"><img src="ig-pubquiz.jpg" alt="Getekende poster van een hand die door kaartjes bladert, met de tekst ‘Pubquiz met Martijn, woensdag 30 dec, 19:30 u’." width="755" height="1000" style="object-position:50% 50%" loading="eager"></span>
+              <span class="meta">1 december</span>
+              <strong>Eindejaarspubquiz</strong>
+              <span class="txt">Woensdag 30 december blikken we met quizmaster Martijn terug op 2026.</span>
+            </a>
+          </li>
+          <li class="slide" aria-roledescription="slide" aria-label="2 van 4">
             <a href="https://www.instagram.com/vadolochem/p/DfmQ0X9R-PG/" target="_blank" rel="noopener">
-              <span class="shot"><img src="ig-leesavond.jpg" alt="Twee cappuccino’s op een stapel boeken, met de tekst ‘Laatste info leesavond 11/11’." width="480" height="640" style="object-position:50% 50%" loading="eager"></span>
+              <span class="shot"><img src="ig-leesavond.jpg" alt="Twee cappuccino’s op een stapel boeken, met de tekst ‘Laatste info leesavond 11/11’." width="480" height="640" style="object-position:50% 50%" loading="lazy"></span>
               <span class="meta">11 november</span>
               <strong>Eerste leesavond</strong>
               <span class="txt">Inloop, een uur lezen in stilte en nakletsen, met boekentips van Jonina.</span>
             </a>
           </li>
-          <li class="slide" aria-roledescription="slide" aria-label="2 van 4">
+          <li class="slide" aria-roledescription="slide" aria-label="3 van 4">
             <a href="https://www.instagram.com/vadolochem/reel/DfCgMoqom9X/" target="_blank" rel="noopener">
               <span class="shot"><img src="ig-leesavond-aankondiging.jpg" alt="Twee cappuccino’s op de menukaart van VADO." width="360" height="640" style="object-position:50% 50%" loading="lazy"><span class="badge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Reel</span></span>
               <span class="meta">28 oktober</span>
@@ -385,20 +448,12 @@
               <span class="txt">Neem je eigen boek mee, zoek een fijn plekje en lees een uurtje in alle rust.</span>
             </a>
           </li>
-          <li class="slide" aria-roledescription="slide" aria-label="3 van 4">
+          <li class="slide" aria-roledescription="slide" aria-label="4 van 4">
             <a href="https://www.instagram.com/vadolochem/p/De-E2NUETMT/" target="_blank" rel="noopener">
               <span class="shot"><img src="ig-een-maand-vado.jpg" alt="Twee mensen van VADO zitten op een bankje voor de zaak aan de Oosterwal." width="480" height="640" style="object-position:50% 35%" loading="lazy"></span>
               <span class="meta">26 oktober</span>
               <strong>Eén maand VADO</strong>
               <span class="txt">Heel veel koffie, een zonnige opening, besloten feestjes en een mega pan paella. Dankjulliewel!</span>
-            </a>
-          </li>
-          <li class="slide" aria-roledescription="slide" aria-label="4 van 4">
-            <a href="https://www.instagram.com/p/Dd3ZcYXsTUj/" target="_blank" rel="noopener">
-              <span class="shot"><img src="vado-opening.jpg" alt="Een boeket bloemen van Landstad Lochem LOV voor de opening van VADO, in de zaak aan de Oosterwal." width="900" height="1084" style="object-position:50% 30%" loading="lazy"></span>
-              <span class="meta">29 september</span>
-              <strong>Bedankt, Lochem!</strong>
-              <span class="txt">Landstad Lochem LOV kwam langs met een bloemetje voor onze opening.</span>
             </a>
           </li>
       </ul>
@@ -408,17 +463,40 @@
       </div>
     </aside>
   </main>
-  <dialog class="week-dialog" id="weekmenu" aria-labelledby="h-week" data-tot="2026-11-21T23:00:00+01:00">
+  <dialog class="week-dialog" id="weekmenu" aria-labelledby="h-week" data-tot="2026-12-05T23:00:00+01:00">
     <div class="week-blob" aria-hidden="true"></div>
       <section class="week" aria-labelledby="h-week">
-        <div class="week-head"><svg viewBox="0 0 380 186" fill="currentColor" aria-hidden="true"><use href="#vado-pattern"/></svg><h2 id="h-week">Weekmenu</h2><p class="week-range">19 – 21 november</p><button type="button" class="week-close" aria-label="Weekmenu sluiten" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="week-head"><svg viewBox="0 0 380 186" fill="currentColor" aria-hidden="true"><use href="#vado-pattern"/></svg><h2 id="h-week">Weekmenu</h2><p class="week-range">3 – 5 december</p><button type="button" class="week-close" aria-label="Weekmenu sluiten" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <ol>
-          <li><p class="dag">Donderdag<time datetime="2026-11-19">19 nov</time></p><div><h3>Pompoen-aardappelstamppot</h3><p class="oms">Met varkenssaucijs</p></div></li>
-          <li><p class="dag">Vrijdag<time datetime="2026-11-20">20 nov</time></p><div><h3>Moqueca</h3><p class="oms">Braziliaanse visstoof</p></div></li>
-          <li><p class="dag">Zaterdag<time datetime="2026-11-21">21 nov</time></p><div><h3>Argentijnse biefstukpuntjes</h3><p class="oms">Met chimichurri</p></div></li>
+          <li><p class="dag">Donderdag<time datetime="2026-12-03">3 dec</time></p><div><h3>Portugese procureur</h3><p class="oms">Rozemarijnaardappelen, gesmoorde witte kool</p></div></li>
+          <li><p class="dag">Vrijdag<time datetime="2026-12-04">4 dec</time></p><div><h3>Italiaanse roodbaars</h3><p class="oms">Citroenrijst, geroosterde venkel</p></div></li>
+          <li><p class="dag">Zaterdag<time datetime="2026-12-05">5 dec</time></p><div><h3>Kliekjesdag!</h3></div></li>
         </ol>
         <p class="week-reserve">Reserveren kan via <a href="mailto:info@vadolochem.nl">info@vadolochem.nl</a> of <a href="tel:+31573785287">0573 - 78 52 87</a></p>
       </section>
+  </dialog>
+  <!-- Pubquiz pop-up. Verschijnt automatisch tot data-tot, één keer per bezoeker.
+       data-klaar="nee" zet hem uit. Testen: vadolochem.nl/#pubquiz -->
+  <dialog class="promo" id="pubquiz" aria-labelledby="h-pubquiz" data-tot="2026-12-30T19:30:00+01:00" data-klaar="ja">
+    <div class="promo-card" tabindex="-1">
+      <img class="promo-img" src="ig-pubquiz.jpg" alt="" width="755" height="1000">
+      <button type="button" class="promo-close" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <p class="eyebrow">Met quizmaster Martijn</p>
+      <h2 id="h-pubquiz">Eindejaars&shy;pubquiz</h2>
+      <p class="when">Woensdag 30 december, start rond 19.30 uur</p>
+      <p class="lead">Samen met Martijn, de leukste quizmaster van Lochem en omstreken, blikken we terug op 2026.</p>
+      <ul class="promo-list promo-check">
+        <li>Teams van 2 tot en met 5 spelers</li>
+        <li>Meedoen aan de quiz kost 5 euro</li>
+        <li>Reserveren kan alleen in combinatie met diner</li>
+        <li>Afsluiting rond 23.00 uur</li>
+      </ul>
+      <p class="promo-note">Mail naar <a href="mailto:info@vadolochem.nl?subject=Reservering%20pubquiz%2030%20december&amp;body=Aantal%20personen%3A%0D%0ATeamnaam%3A%0D%0AHoe%20laat%20aan%20tafel%3A">info@vadolochem.nl</a> met het aantal personen, je teamnaam en hoe laat je aan tafel wilt.</p>
+      <div class="promo-actions">
+        <a class="btn" href="mailto:info@vadolochem.nl?subject=Reservering%20pubquiz%2030%20december&amp;body=Aantal%20personen%3A%0D%0ATeamnaam%3A%0D%0AHoe%20laat%20aan%20tafel%3A">Reserveer met je team</a>
+        <button type="button" class="promo-later">Nee, dank je</button>
+      </div>
+    </div>
   </dialog>
   <footer class="site-foot">
     <ul class="contact contact--row">
@@ -614,7 +692,10 @@
       /* Bijwerken met het gepubliceerde weekmenu uit beheer (null = geen menu: knop verbergen) */
       window.vadoWeekmenu = function (info) {
         if (dlg.open) return;
-        if (!info) { btn.hidden = true; return; }
+        /* Geen menu in beheer: vaste inhoud houden (verloopt zelf via data-tot) */
+        if (!info) return;
+        /* Ouder menu uit beheer dan wat hier al staat? Dan de vaste inhoud houden. */
+        if (Date.parse(info.tot) < Date.parse(dlg.getAttribute('data-tot') || '')) return;
         var el = window.__vadoEl, ol = week.querySelector('ol'); ol.textContent = '';
         info.items.forEach(function (g) {
           var li = el('li'), dag = el('p', 'dag', g.naam), t = el('time', null, g.kort), div = el('div');
@@ -628,6 +709,41 @@
         btn.hidden = Date.now() > Date.parse(info.tot);
         if (location.hash === '#weekmenu' && !btn.hidden) show();
       };
+    })();
+  </script>
+  <script>
+    /* Pubquiz pop-up: 2,5 s na laden, één keer per bezoeker. Na data-tot of met data-klaar="nee" niet tonen.
+       Sluiten met kruisje, "Nee, dank je", Esc of klik naast de kaart. vadolochem.nl/#pubquiz opent hem altijd. */
+    (function () {
+      var dlg = document.getElementById('pubquiz');
+      if (!dlg || typeof dlg.showModal !== 'function') return;
+      var KEY = 'vado-promo-' + dlg.id + '-' + (dlg.getAttribute('data-tot') || '');
+      var forced = location.hash === '#' + dlg.id;
+      var tot = Date.parse(dlg.getAttribute('data-tot') || '');
+      function seen() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+      function remember() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+      function show() {
+        if (dlg.open) return;
+        if (document.querySelector('.week-dialog[open]')) return;
+        dlg.showModal();
+        dlg.querySelector('.promo-card').focus({ preventScroll: true });
+        requestAnimationFrame(function () { requestAnimationFrame(function () { dlg.classList.add('is-in'); }); });
+      }
+      function hide() {
+        if (!dlg.open) return;
+        remember();
+        dlg.classList.remove('is-in');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () { dlg.close(); }, reduce ? 0 : 380);
+      }
+      dlg.querySelector('.promo-close').addEventListener('click', hide);
+      dlg.querySelector('.promo-later').addEventListener('click', hide);
+      dlg.querySelector('.btn').addEventListener('click', remember);
+      dlg.addEventListener('cancel', function (e) { e.preventDefault(); hide(); });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) hide(); });
+      if (forced) { show(); return; }
+      if (dlg.getAttribute('data-klaar') !== 'ja' || (tot && Date.now() > tot) || seen()) return;
+      setTimeout(show, 2500);
     })();
   </script>
   <script>

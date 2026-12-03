@@ -777,14 +777,14 @@
       <h1>Menu</h1>
       <p>Van de eerste koffie tot de laatste borrel. Di en wo tot 16:00, do t/m za tot 23:00 met diner aan tafel.</p>
     </div>
-    <section class="diner" id="diner" aria-labelledby="h-diner" data-tot="2026-11-21T23:00:00+01:00">
-      <p class="when">Donderdag 19 t/m zaterdag 21 november</p>
+    <section class="diner" id="diner" aria-labelledby="h-diner" data-tot="2026-12-05T23:00:00+01:00">
+      <p class="when">Donderdag 3 t/m zaterdag 5 december</p>
       <h2 id="h-diner">Aan tafel bij VADO</h2>
       <p>Van donderdag tot en met zaterdag schuif je bij ons aan voor het diner. Elke dag een wisselend gerecht.</p>
       <ol class="wk-items">
-        <li><p class="dag">Donderdag <time datetime="2026-11-19">19 nov</time></p><h3>Pompoen-aardappelstamppot</h3><p class="oms">Met varkenssaucijs</p></li>
-        <li><p class="dag">Vrijdag <time datetime="2026-11-20">20 nov</time></p><h3>Moqueca</h3><p class="oms">Braziliaanse visstoof</p></li>
-        <li><p class="dag">Zaterdag <time datetime="2026-11-21">21 nov</time></p><h3>Argentijnse biefstukpuntjes</h3><p class="oms">Met chimichurri</p></li>
+        <li><p class="dag">Donderdag <time datetime="2026-12-03">3 dec</time></p><h3>Portugese procureur</h3><p class="oms">Rozemarijnaardappelen, gesmoorde witte kool</p></li>
+        <li><p class="dag">Vrijdag <time datetime="2026-12-04">4 dec</time></p><h3>Italiaanse roodbaars</h3><p class="oms">Citroenrijst, geroosterde venkel</p></li>
+        <li><p class="dag">Zaterdag <time datetime="2026-12-05">5 dec</time></p><h3>Kliekjesdag!</h3></li>
       </ol>
       <p class="week-reserve">Reserveren kan via <a href="mailto:info@vadolochem.nl">info@vadolochem.nl</a> of <a href="tel:+31573785287">0573 - 78 52 87</a></p>
     </section>
@@ -880,7 +880,9 @@
       if (tot && Date.now() > tot) leeg();
       /* Bijwerken met het gepubliceerde weekmenu uit beheer (null = geen menu) */
       window.vadoWeekmenu = function (info) {
-        if (!info || Date.now() > Date.parse(info.tot)) return leeg();
+        /* Geen of ouder menu in beheer: de vaste inhoud hierboven houden (die verloopt zelf via data-tot) */
+        if (!info || Date.parse(info.tot) < Date.parse(s.getAttribute('data-tot') || '')) return;
+        if (Date.now() > Date.parse(info.tot)) return leeg();
         var el = window.__vadoEl, L = window.__vadoLang, ol = s.querySelector('.wk-items'); ol.textContent = ''; ol.hidden = false;
         info.items.forEach(function (g) {
           var li = el('li'), dag = el('p', 'dag', g.naam + ' '), t = el('time', null, g.kort);
