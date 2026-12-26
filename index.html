@@ -538,17 +538,19 @@
        Pas alleen UREN aan; 0 = zondag … 6 = zaterdag, tijden in minuten. */
     (function () {
       var UREN = { 0: null, 1: null, 2: [540, 960], 3: [540, 960], 4: [540, 1380], 5: [540, 1380], 6: [540, 1380] };
+      /* Losse dagen dicht (jjjj-mm-dd); vervalt vanzelf na die dag. */
+      var DICHT = ['2026-12-26'];
       var DAG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
       var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
       function hhmm(m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
       function nuInLochem(date) {
         var p = {};
-        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
           .formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
-        return { dag: WD[p.weekday], min: (+p.hour) * 60 + (+p.minute) };
+        return { datum: p.year + '-' + p.month + '-' + p.day, dag: WD[p.weekday], min: (+p.hour) * 60 + (+p.minute) };
       }
       function status(date) {
-        var n = nuInLochem(date), vandaag = UREN[n.dag];
+        var n = nuInLochem(date), dicht = DICHT.indexOf(n.datum) > -1, vandaag = dicht ? null : UREN[n.dag];
         if (vandaag && n.min >= vandaag[0] && n.min < vandaag[1]) {
           var rest = vandaag[1] - n.min;
           return { open: true, dag: n.dag, tekst: 'Vandaag geopend tot ' + hhmm(vandaag[1]),
@@ -561,6 +563,8 @@
         for (var i = 1; i <= 7; i++) {
           var d = (n.dag + i) % 7, u = UREN[d];
           if (u) {
+            if (dicht) return { open: false, dicht: true, dag: n.dag, tekst: 'Vandaag gesloten',
+                                sub: 'We zien je graag ' + (i === 1 ? 'morgen' : DAG[d]) + ' vanaf ' + hhmm(u[0]) };
             return { open: false, dag: n.dag, tekst: 'We zien je graag ' + (i === 1 ? 'morgen' : DAG[d]) + ' vanaf ' + hhmm(u[0]),
                      sub: 'Nu gesloten' + (i === 1 ? ' · morgen open tot ' + hhmm(u[1]) : '') };
           }
@@ -573,8 +577,13 @@
           el.querySelector('.status-text').textContent = s.tekst;
           var sub = el.querySelector('small'); if (sub) sub.textContent = s.sub;
         });
+        document.querySelectorAll('.hours').forEach(function (ul) {
+          var rij = ul.querySelector('[data-dicht]');
+          if (s.dicht && !rij) ul.insertAdjacentHTML('afterbegin', '<li data-dicht class="is-today"><span>Vandaag</span><span class="t">Gesloten</span></li>');
+          if (!s.dicht && rij) rij.remove();
+        });
         document.querySelectorAll('.hours li[data-days]').forEach(function (li) {
-          li.classList.toggle('is-today', li.getAttribute('data-days').split(',').indexOf(String(s.dag)) > -1);
+          li.classList.toggle('is-today', !s.dicht && li.getAttribute('data-days').split(',').indexOf(String(s.dag)) > -1);
         });
       }
       window.vadoRender = render;   /* handig om te testen: vadoRender(new Date('2026-10-11T14:00+02:00')) */
